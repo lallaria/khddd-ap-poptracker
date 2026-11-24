@@ -630,7 +630,7 @@
         "children": [
             {
                 "name": "Thundara",
-                "access_rules": ["flowmotion", "$can_infinite_jump"],
+                "access_rules": ["$can_infinite_jump", "^$has_rising_wing", "super_jump,rail_slide,[opt_glitched]", "super_jump,pole_swing,[opt_glitched]"],
                 "sections": [
                     {
                         "name": "The Grid City Thundara [Riku]"
@@ -683,7 +683,6 @@
         "children": [
             {
                 "name": "Panacea",
-                "access_rules": ["double_flight", "$has_vertical_mobility", "^$has_horizontal_mobility"],
                 "sections": [
                     {
                         "name": "The Grid Solar Sailer Panacea [Riku]"
@@ -699,6 +698,7 @@
             },
             {
                 "name": "Troubling Fancy",
+                "access_rules": ["double_flight", "$has_vertical_mobility", "^$has_horizontal_mobility"],
                 "sections": [
                     {
                         "name": "The Grid Solar Sailer Troubling Fancy [Riku]"

@@ -218,6 +218,7 @@
             },
             {
                 "name": "Cloudwalk Paint Gun: White",
+                "access_rules": ["^$has_horizontal_mobility", "$can_glide", "rail_slide,super_jump"],
                 "sections": [
                     {
                         "name": "Symphony of Sorcery Cloudwalk Paint Gun: White [Sora]"
@@ -233,6 +234,7 @@
             },
             {
                 "name": "Cloudwalk Elixir",
+                "access_rules": ["^$has_horizontal_mobility", "$can_glide", "rail_slide,super_jump"],
                 "sections": [
                     {
                         "name": "Symphony of Sorcery Cloudwalk Elixir [Sora]"
@@ -416,7 +418,7 @@
             },
             {
                 "name": "Cloudwalk Candy Goggles",
-                "access_rules": ["wall_kick", "$can_glide"],
+                "access_rules": ["wall_kick", "$can_glide", "rail_slide,super_jump"],
                 "sections": [
                     {
                         "name": "Symphony of Sorcery Cloudwalk Candy Goggles [Sora]"

@@ -254,7 +254,6 @@
             },
             {
                 "name": "Mont Saint-Michel Sparkga",
-                "access_rules": ["$can_infinite_jump", "high_jump", "flowmotion"],
                 "sections": [
                     {
                         "name": "Country of the Musketeers Mont Saint-Michel Sparkga [Sora]"
@@ -405,7 +404,7 @@
             },
             {
                 "name": "Dungeon Sonic Blade",
-                "access_rules": ["$can_infinite_jump", "$can_glide"],
+                "access_rules": ["^$has_horizontal_mobility", "$can_glide"],
                 "sections": [
                     {
                         "name": "Country of the Musketeers Dungeon Sonic Blade [Sora]"
