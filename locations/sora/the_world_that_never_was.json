@@ -3,6 +3,8 @@
         "name": "The World That Never Was [Sora]",
         "access_rules": ["world_the_world_that_never_was_sora,$has_sora_worlds|4"],
         "visibility_rules": ["opt_sora"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Defeat Xemnas",
@@ -27,6 +29,8 @@
             {
                 "name": "Xemnas Bonus Slot 1",
                 "access_rules": ["meow_wow_recipe,komory_bat_recipe,recusant_sigil,$can_infinite_jump,$has_recipes,$has_emblems", "high_jump,air_slide,meow_wow_recipe,komory_bat_recipe,recusant_sigil,$has_recipes,$has_emblems", "high_jump,meow_wow_recipe,komory_bat_recipe,recusant_sigil,$can_glide,$has_recipes,$has_emblems", "flowmotion,meow_wow_recipe,komory_bat_recipe,recusant_sigil,$has_recipes,$has_emblems"],
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "The World That Never Was Xemnas Bonus Slot 1 [Sora]"

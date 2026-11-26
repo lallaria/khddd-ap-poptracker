@@ -3,11 +3,15 @@
         "name": "Traverse Town [Sora]",
         "access_rules": ["world_traverse_town_sora"],
         "visibility_rules": ["opt_sora"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Secret Portal",
                 "access_rules": ["high_jump,$has_sora_worlds|6", "$has_sora_worlds|6,$can_infinite_jump"],
                 "visibility_rules": ["opt_goal_superbosses", "opt_superbosses"],
+                "chest_unopened_img": "images/icons/portal.png",
+                "chest_opened_img": "images/icons/portal_opened.png",
                 "sections": [
                     {
                         "name": "Traverse Town Secret Portal [Sora]"
@@ -249,9 +253,13 @@
         "name": "Traverse Town Plaza [Sora]",
         "access_rules": ["world_traverse_town_sora,rail_slide", "world_traverse_town_sora,$can_glide", "world_traverse_town_sora,$can_infinite_jump"],
         "visibility_rules": ["opt_sora"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Hockomonkey Bonus Slot 1",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Traverse Town Hockomonkey Bonus Slot 1 [Sora]"
@@ -260,6 +268,8 @@
             },
             {
                 "name": "Hockomonkey Bonus Slot 2",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Traverse Town Hockomonkey Bonus Slot 2 [Sora]"
@@ -636,6 +646,8 @@
         "name": "Traverse Town 2 [Sora]",
         "access_rules": ["world_traverse_town_sora:2,rail_slide", "world_traverse_town_sora:2,$can_glide", "world_traverse_town_sora:2,wall_kick,$can_infinite_jump"],
         "visibility_rules": ["opt_sora"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Defeat Julius",
@@ -707,6 +719,8 @@
             },
             {
                 "name": "Boss Gauntlet Reward",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Traverse Town 2 Boss Gauntlet Reward [Sora]"
@@ -725,6 +739,8 @@
             },
             {
                 "name": "Boss Gauntlet Bonus Slot 1",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Traverse Town 2 Boss Gauntlet Bonus Slot 1 [Sora]"
@@ -733,6 +749,8 @@
             },
             {
                 "name": "Boss Gauntlet Bonus Slot 2",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Traverse Town 2 Boss Gauntlet Bonus Slot 2 [Sora]"

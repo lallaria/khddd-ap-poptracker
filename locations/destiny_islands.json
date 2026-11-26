@@ -2,9 +2,13 @@
     {
         "name": "Destiny Islands",
         "visibility_rules": ["opt_destiny_islands,opt_sora"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Ursula Bonus Slot 1",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Destiny Islands Ursula Bonus Slot 1 [Sora]"

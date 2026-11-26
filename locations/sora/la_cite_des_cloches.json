@@ -3,11 +3,15 @@
         "name": "La Cite des Cloches [Sora]",
         "access_rules": ["world_la_cite_des_cloches_sora"],
         "visibility_rules": ["opt_sora"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Secret Portal",
                 "access_rules": ["$has_sora_worlds|6"],
                 "visibility_rules": ["opt_goal_superbosses", "opt_superbosses"],
+                "chest_unopened_img": "images/icons/portal.png",
+                "chest_opened_img": "images/icons/portal_opened.png",
                 "sections": [
                     {
                         "name": "La Cite des Cloches Secret Portal [Sora]"
@@ -85,6 +89,8 @@
             },
             {
                 "name": "Wargoyle Bonus Slot 1",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "La Cite des Cloches Wargoyle Bonus Slot 1 [Sora]"

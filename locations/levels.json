@@ -3,6 +3,8 @@
         "name": "Levels",
         "access_rules": ["opt_sora,$has_sora_worlds|1", "$has_sora_worlds|1,$has_riku_worlds|1", "opt_riku,$has_riku_worlds|1"],
         "visibility_rules": ["opt_levels"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Sora Level 02",

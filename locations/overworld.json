@@ -1,6 +1,8 @@
 [
     {
         "name": "Overworld",
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Traverse Town [Sora]",
@@ -5766,6 +5768,8 @@
                 "name": "All Superbosses Defeated",
                 "access_rules": ["opt_riku,world_traverse_town_riku:2,$has_recipes,$has_emblems,$opt_off|opt_sora,@Traverse Town [Riku]/Secret Portal/Traverse Town Secret Portal [Riku],@La Cite des Cloches [Riku]/Secret Portal/La Cite des Cloches Secret Portal [Riku],@The Grid [Riku]/Secret Portal/The Grid Secret Portal [Riku],@Country of the Musketeers [Riku]/Secret Portal/Country of the Musketeers Secret Portal [Riku],@Prankster's Paradise [Riku]/Secret Portal/Prankster's Paradise Secret Portal [Riku]", "world_traverse_town_sora:2,opt_sora,$has_recipes,$has_emblems,@Traverse Town [Sora]/Secret Portal/Traverse Town Secret Portal [Sora],@La Cite des Cloches [Sora]/Secret Portal/La Cite des Cloches Secret Portal [Sora],@The Grid Throughput [Sora]/Secret Portal/The Grid Secret Portal [Sora],@Country of the Musketeers [Sora]/Secret Portal/Country of the Musketeers Secret Portal [Sora],@Prankster's Paradise [Sora]/Secret Portal/Prankster's Paradise Secret Portal [Sora],@Symphony of Sorcery [Sora]/Secret Portal/Symphony of Sorcery Secret Portal [Sora],$opt_off|opt_riku", "world_traverse_town_sora:2,world_traverse_town_riku:2,$has_recipes,$has_emblems,@Traverse Town [Sora]/Secret Portal/Traverse Town Secret Portal [Sora],@La Cite des Cloches [Sora]/Secret Portal/La Cite des Cloches Secret Portal [Sora],@The Grid Throughput [Sora]/Secret Portal/The Grid Secret Portal [Sora],@Country of the Musketeers [Sora]/Secret Portal/Country of the Musketeers Secret Portal [Sora],@Prankster's Paradise [Sora]/Secret Portal/Prankster's Paradise Secret Portal [Sora],@Symphony of Sorcery [Sora]/Secret Portal/Symphony of Sorcery Secret Portal [Sora],@Traverse Town [Riku]/Secret Portal/Traverse Town Secret Portal [Riku],@La Cite des Cloches [Riku]/Secret Portal/La Cite des Cloches Secret Portal [Riku],@The Grid [Riku]/Secret Portal/The Grid Secret Portal [Riku],@Country of the Musketeers [Riku]/Secret Portal/Country of the Musketeers Secret Portal [Riku],@Prankster's Paradise [Riku]/Secret Portal/Prankster's Paradise Secret Portal [Riku]"],
                 "visibility_rules": ["opt_goal_superbosses"],
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "All Superbosses Defeated [Sora] [Riku]"
@@ -5786,6 +5790,8 @@
                 "name": "Lord Kyroo Defeated",
                 "access_rules": ["opt_riku,world_symphony_of_sorcery_riku,world_la_cite_des_cloches_riku,high_jump,$opt_off|opt_sora", "opt_riku,world_symphony_of_sorcery_riku,world_la_cite_des_cloches_riku,double_flight,$opt_off|opt_sora", "opt_riku,world_symphony_of_sorcery_riku,world_la_cite_des_cloches_riku,$opt_off|opt_sora,$can_infinite_jump", "opt_riku,world_symphony_of_sorcery_riku,world_la_cite_des_cloches_riku,$opt_off|opt_sora,$can_pole_jump", "world_pranksters_paradise_sora,opt_sora,$opt_off|opt_riku", "world_pranksters_paradise_sora,world_la_cite_des_cloches_riku,world_symphony_of_sorcery_riku,high_jump", "world_pranksters_paradise_sora,world_la_cite_des_cloches_riku,world_symphony_of_sorcery_riku,double_flight", "world_pranksters_paradise_sora,world_la_cite_des_cloches_riku,world_symphony_of_sorcery_riku,$can_infinite_jump", "world_pranksters_paradise_sora,world_la_cite_des_cloches_riku,world_symphony_of_sorcery_riku,$can_pole_jump"],
                 "visibility_rules": ["opt_lord_kyroo"],
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Lord Kyroo Defeated [Sora] [Riku]"

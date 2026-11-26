@@ -1,6 +1,8 @@
 [
     {
         "name": "Link Boards",
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Meow Wow",

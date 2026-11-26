@@ -3,11 +3,15 @@
         "name": "La Cite des Cloches [Riku]",
         "access_rules": ["world_la_cite_des_cloches_riku"],
         "visibility_rules": ["opt_riku"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Secret Portal",
                 "access_rules": ["air_slide,$has_riku_worlds|6"],
                 "visibility_rules": ["opt_goal_superbosses", "opt_superbosses"],
+                "chest_unopened_img": "images/icons/portal.png",
+                "chest_opened_img": "images/icons/portal_opened.png",
                 "sections": [
                     {
                         "name": "La Cite des Cloches Secret Portal [Riku]"
@@ -68,6 +72,8 @@
             {
                 "name": "Wargoyle Bonus Slot 1",
                 "access_rules": ["air_slide"],
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "La Cite des Cloches Wargoyle Bonus Slot 1 [Riku]"
@@ -77,6 +83,8 @@
             {
                 "name": "Wargoyle Bonus Slot 2",
                 "access_rules": ["air_slide"],
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "La Cite des Cloches Wargoyle Bonus Slot 2 [Riku]"
@@ -616,6 +624,8 @@
             {
                 "name": "Nave Lord Kyroo Fight",
                 "visibility_rules": ["opt_lord_kyroo"],
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "La Cite des Cloches Nave Lord Kyroo Fight [Riku]"

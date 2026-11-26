@@ -3,11 +3,15 @@
         "name": "Traverse Town [Riku]",
         "access_rules": ["world_traverse_town_riku"],
         "visibility_rules": ["opt_riku"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Secret Portal",
                 "access_rules": ["rail_slide,$has_riku_worlds|6", "double_flight,$has_riku_worlds|6", "flowmotion,$has_riku_worlds|6", "$has_riku_worlds|6,$can_infinite_jump"],
                 "visibility_rules": ["opt_goal_superbosses", "opt_superbosses"],
+                "chest_unopened_img": "images/icons/portal.png",
+                "chest_opened_img": "images/icons/portal_opened.png",
                 "sections": [
                     {
                         "name": "Traverse Town Secret Portal [Riku]"
@@ -95,6 +99,8 @@
             },
             {
                 "name": "Hockomonkey Bonus Slot 1",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Traverse Town Hockomonkey Bonus Slot 1 [Riku]"
@@ -103,6 +109,8 @@
             },
             {
                 "name": "Hockomonkey Bonus Slot 2",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Traverse Town Hockomonkey Bonus Slot 2 [Riku]"
@@ -619,6 +627,8 @@
         "name": "Traverse Town 2 [Riku]",
         "access_rules": ["world_traverse_town_riku:2"],
         "visibility_rules": ["opt_riku"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Help Beat & Rhyme",
@@ -646,6 +656,8 @@
             },
             {
                 "name": "Cera Terror Battle Bonus Slot 1",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Traverse Town 2 Cera Terror Battle Bonus Slot 1 [Riku]"
@@ -654,6 +666,8 @@
             },
             {
                 "name": "Cera Terror Battle Bonus Slot 2",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Traverse Town 2 Cera Terror Battle Bonus Slot 2 [Riku]"

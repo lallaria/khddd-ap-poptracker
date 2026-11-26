@@ -3,11 +3,15 @@
         "name": "Prankster's Paradise [Sora]",
         "access_rules": ["world_pranksters_paradise_sora"],
         "visibility_rules": ["opt_sora"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Secret Portal",
                 "access_rules": ["$has_sora_worlds|6"],
                 "visibility_rules": ["opt_goal_superbosses", "opt_superbosses"],
+                "chest_unopened_img": "images/icons/portal.png",
+                "chest_opened_img": "images/icons/portal_opened.png",
                 "sections": [
                     {
                         "name": "Prankster's Paradise Secret Portal [Sora]"
@@ -119,6 +123,8 @@
             },
             {
                 "name": "Chill Clawbster Bonus Slot 1",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Prankster's Paradise Chill Clawbster Bonus Slot 1 [Sora]"
@@ -606,6 +612,8 @@
             {
                 "name": "Promontory Lord Kyroo Fight",
                 "visibility_rules": ["opt_lord_kyroo"],
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Prankster's Paradise Promontory Lord Kyroo Fight [Sora]"

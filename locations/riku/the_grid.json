@@ -3,11 +3,15 @@
         "name": "The Grid [Riku]",
         "access_rules": ["world_the_grid_riku"],
         "visibility_rules": ["opt_riku"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Secret Portal",
                 "access_rules": ["$has_riku_worlds|6"],
                 "visibility_rules": ["opt_goal_superbosses", "opt_superbosses"],
+                "chest_unopened_img": "images/icons/portal.png",
+                "chest_opened_img": "images/icons/portal_opened.png",
                 "sections": [
                     {
                         "name": "The Grid Secret Portal [Riku]"
@@ -79,6 +83,8 @@
             },
             {
                 "name": "Commantis Bonus Slot 1",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "The Grid Commantis Bonus Slot 1 [Riku]"
@@ -627,6 +633,8 @@
         "name": "The Grid City [Riku]",
         "access_rules": ["world_the_grid_riku,flowmotion", "world_the_grid_riku,rail_slide", "world_the_grid_riku,$can_infinite_jump"],
         "visibility_rules": ["opt_riku"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Thundara",
@@ -680,6 +688,8 @@
         "name": "The Grid Solar Sailer [Riku]",
         "access_rules": ["world_the_grid_riku,@The Grid [Riku]/Cleared/The Grid Cleared [Riku]"],
         "visibility_rules": ["opt_riku"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Panacea",

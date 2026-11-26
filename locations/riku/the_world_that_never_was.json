@@ -3,6 +3,8 @@
         "name": "The World That Never Was [Riku]",
         "access_rules": ["world_the_world_that_never_was_riku,$has_riku_worlds|4"],
         "visibility_rules": ["opt_riku"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Defeat Ansem",
@@ -31,6 +33,8 @@
             {
                 "name": "Ansem II Defeated",
                 "access_rules": ["flowmotion,air_slide", "rail_slide,air_slide"],
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "The World That Never Was Ansem II Defeated [Riku]"
@@ -41,6 +45,8 @@
                 "name": "Young Xehanort Defeated",
                 "access_rules": ["opt_goal_lucky_emblems", "opt_riku,meow_wow_recipe,komory_bat_recipe,recusant_sigil,rail_slide,$opt_off|opt_sora,$has_emblems,$has_recipes", "opt_riku,meow_wow_recipe,komory_bat_recipe,recusant_sigil,flowmotion,$opt_off|opt_sora,$has_emblems,$has_recipes", "rail_slide,opt_sora,opt_riku,@The World That Never Was [Sora]/Xemnas Bonus Slot 1/The World That Never Was Xemnas Bonus Slot 1 [Sora]", "rail_slide,meow_wow_recipe,komory_bat_recipe,recusant_sigil,@The World That Never Was [Sora]/Xemnas Bonus Slot 1/The World That Never Was Xemnas Bonus Slot 1 [Sora],$has_emblems,$has_recipes", "flowmotion,opt_sora,opt_riku,@The World That Never Was [Sora]/Xemnas Bonus Slot 1/The World That Never Was Xemnas Bonus Slot 1 [Sora]", "flowmotion,meow_wow_recipe,komory_bat_recipe,recusant_sigil,@The World That Never Was [Sora]/Xemnas Bonus Slot 1/The World That Never Was Xemnas Bonus Slot 1 [Sora],$has_emblems,$has_recipes"],
                 "visibility_rules": ["opt_goal_final_boss", "opt_goal_lucky_emblems"],
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "The World That Never Was Young Xehanort Defeated [Riku]"
@@ -58,6 +64,8 @@
                 "name": "Armored Ventus Nightmare Defeated",
                 "access_rules": ["opt_goal_lucky_emblems", "rail_slide,@The World That Never Was [Riku]/Young Xehanort Defeated/The World That Never Was Young Xehanort Defeated [Riku]", "flowmotion,@The World That Never Was [Riku]/Young Xehanort Defeated/The World That Never Was Young Xehanort Defeated [Riku]"],
                 "visibility_rules": ["opt_avn,opt_goal_final_boss", "opt_avn,opt_goal_lucky_emblems"],
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Armored Ventus Nightmare Defeated [Riku]"
@@ -505,6 +513,8 @@
             {
                 "name": "Ansem I Defeated",
                 "access_rules": ["flowmotion,air_slide", "rail_slide,air_slide"],
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "The World That Never Was Ansem I Defeated [Riku]"
@@ -534,6 +544,8 @@
             {
                 "name": "Anti Black Coat Nightmare Defeated",
                 "access_rules": ["flowmotion,air_slide", "rail_slide,air_slide"],
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "The World That Never Was Anti Black Coat Nightmare Defeated [Riku]"

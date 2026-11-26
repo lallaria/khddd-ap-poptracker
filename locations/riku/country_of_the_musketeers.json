@@ -3,11 +3,15 @@
         "name": "Country of the Musketeers [Riku]",
         "access_rules": ["world_country_of_the_musketeers_riku"],
         "visibility_rules": ["opt_riku"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Secret Portal",
                 "access_rules": ["$has_riku_worlds|6"],
                 "visibility_rules": ["opt_goal_superbosses", "opt_superbosses"],
+                "chest_unopened_img": "images/icons/portal.png",
+                "chest_opened_img": "images/icons/portal_opened.png",
                 "sections": [
                     {
                         "name": "Country of the Musketeers Secret Portal [Riku]"
@@ -410,6 +414,8 @@
         "name": "Country of the Musketeers Green Room [Riku]",
         "access_rules": ["world_country_of_the_musketeers_riku,pole_spin,high_jump", "world_country_of_the_musketeers_riku,pole_spin,double_flight", "world_country_of_the_musketeers_riku,pole_spin,rail_slide", "world_country_of_the_musketeers_riku,pole_spin,$can_infinite_jump", "world_country_of_the_musketeers_riku,flowmotion"],
         "visibility_rules": ["opt_riku"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Flashback: Bon Journey Reward",
@@ -436,6 +442,8 @@
             },
             {
                 "name": "Holey Moley Bonus Slot 1",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Country of the Musketeers Holey Moley Bonus Slot 1 [Riku]"

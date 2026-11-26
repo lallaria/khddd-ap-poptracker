@@ -1,6 +1,8 @@
 [
     {
         "name": "World Map [Riku]",
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Unbound Keyblade Reward",

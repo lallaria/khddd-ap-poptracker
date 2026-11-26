@@ -3,11 +3,15 @@
         "name": "Country of the Musketeers [Sora]",
         "access_rules": ["world_country_of_the_musketeers_sora"],
         "visibility_rules": ["opt_sora"],
+        "chest_unopened_img": "images/icons/chest_closed.png",
+        "chest_opened_img": "images/icons/chest_opened.png",
         "children": [
             {
                 "name": "Secret Portal",
                 "access_rules": ["$has_sora_worlds|6"],
                 "visibility_rules": ["opt_goal_superbosses", "opt_superbosses"],
+                "chest_unopened_img": "images/icons/portal.png",
+                "chest_opened_img": "images/icons/portal_opened.png",
                 "sections": [
                     {
                         "name": "Country of the Musketeers Secret Portal [Sora]"
@@ -71,6 +75,8 @@
             },
             {
                 "name": "Pete Bonus Slot 1",
+                "chest_unopened_img": "images/icons/nightmare.png",
+                "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
                     {
                         "name": "Country of the Musketeers Pete Bonus Slot 1 [Sora]"
