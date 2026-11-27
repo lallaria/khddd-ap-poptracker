@@ -181,6 +181,18 @@ local WORLD_EVENTS = {
     },
 }
 
+-- AP never sends these events, so onClear resets them with the checks
+function reset_world_events()
+    for _, worlds in ipairs(WORLD_EVENTS) do
+        for _, world in ipairs(worlds) do
+            local section = Tracker:FindObjectForCode(world.event)
+            if section then -- var_itemsonly has no locations
+                section.AvailableChestCount = section.ChestCount
+            end
+        end
+    end
+end
+
 -- AP location name -> section code, from location_mapping.lua (loaded after this file)
 local check_sections = nil
 
@@ -215,8 +227,9 @@ local function count_worlds(character)
         if world_cleared(world) then
             cleared = cleared + 1
         else
-            local section = Tracker:FindObjectForCode(world.event)
-            local level = section and section.AccessibilityLevel or AccessibilityLevel.None
+            -- a checked-off section reports Cleared whatever its logic, so read the event's location
+            local location = Tracker:FindObjectForCode(world.event:match("^(.*)/"))
+            local level = location and location.AccessibilityLevel or AccessibilityLevel.None
             if level >= AccessibilityLevel.Normal then
                 normal = normal + 1
             elseif level >= AccessibilityLevel.SequenceBreak then

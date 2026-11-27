@@ -307,6 +307,7 @@ function onClear(slot_data)
 			end
 		end
 	end
+	reset_world_events()
 	-- reset items
 	for _, mapping_entry in pairs(ITEM_MAPPING) do
 		for _, item_table in ipairs(mapping_entry) do
