@@ -242,8 +242,9 @@ function apply_slot_data(slot_data)
 	setSettingActive("opt_lord_kyroo", slotBool(slot_data.lord_kyroo))
 	setSettingActive("opt_destiny_islands", slotBool(slot_data.play_destiny_islands))
 	setSettingActive("opt_fast_go_mode", slotBool(slot_data.fast_go_mode))
-	-- seeds without link_board_sanity predate the option and always have board checks
-	setSettingActive("opt_link_boards", slotBool(slot_data.link_board_sanity) ~= false)
+	-- seeds without link_board_sanity predate the option and always have board checks; vanilla (2) has none
+	setSettingActive("opt_link_boards", slotBool(slot_data.link_board_sanity) ~= false
+		and slotNumber(slot_data.link_board_sanity) ~= 2)
 	-- logic options exist only in the options table, from apworlds that have them
 	local options = type(slot_data.options) == "table" and slot_data.options or {}
 	setSettingActive("opt_slidedash", slotBool(options.slidedash))

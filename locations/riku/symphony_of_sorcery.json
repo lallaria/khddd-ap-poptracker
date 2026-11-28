@@ -89,7 +89,7 @@
             },
             {
                 "name": "Moonlight Wood Zero Graviza",
-                "access_rules": ["high_jump", "double_flight", "flowmotion", "$can_infinite_jump", "$can_pole_jump"],
+                "access_rules": ["high_jump", "double_flight", "flowmotion", "$can_infinite_jump", "$can_pole_jump", "^$can_sliding_dash", "^$has_rising_wing"],
                 "sections": [
                     {
                         "name": "Symphony of Sorcery Moonlight Wood Zero Graviza [Riku]"
@@ -135,7 +135,7 @@
             },
             {
                 "name": "Moonlight Wood Paint Gun: Green",
-                "access_rules": ["high_jump", "double_flight", "flowmotion", "$can_infinite_jump", "$can_pole_jump"],
+                "access_rules": ["high_jump", "double_flight", "flowmotion", "$can_infinite_jump", "$can_pole_jump", "^$can_sliding_dash", "^$has_rising_wing"],
                 "sections": [
                     {
                         "name": "Symphony of Sorcery Moonlight Wood Paint Gun: Green [Riku]"
@@ -181,7 +181,7 @@
             },
             {
                 "name": "Moonlight Wood Intrepid Fancy",
-                "access_rules": ["high_jump", "double_flight", "flowmotion", "$can_infinite_jump", "$can_pole_jump"],
+                "access_rules": ["high_jump", "double_flight", "flowmotion", "$can_infinite_jump", "$can_pole_jump", "^$can_sliding_dash", "^$has_rising_wing"],
                 "sections": [
                     {
                         "name": "Symphony of Sorcery Moonlight Wood Intrepid Fancy [Riku]"
@@ -197,7 +197,7 @@
             },
             {
                 "name": "Moonlight Wood Lord Kyroo Fight",
-                "access_rules": ["high_jump", "double_flight", "flowmotion", "$can_infinite_jump", "$can_pole_jump"],
+                "access_rules": ["high_jump", "double_flight", "flowmotion", "$can_infinite_jump", "$can_pole_jump", "^$can_sliding_dash", "^$has_rising_wing"],
                 "visibility_rules": ["opt_lord_kyroo"],
                 "chest_unopened_img": "images/icons/nightmare.png",
                 "chest_opened_img": "images/icons/nightmare_opened.png",
@@ -218,7 +218,7 @@
     },
     {
         "name": "Symphony of Sorcery Golden Wood [Riku]",
-        "access_rules": ["world_symphony_of_sorcery_riku,high_jump", "world_symphony_of_sorcery_riku,double_flight", "world_symphony_of_sorcery_riku,flowmotion", "world_symphony_of_sorcery_riku,$can_infinite_jump", "world_symphony_of_sorcery_riku,$can_pole_jump"],
+        "access_rules": ["world_symphony_of_sorcery_riku,high_jump", "world_symphony_of_sorcery_riku,double_flight", "world_symphony_of_sorcery_riku,flowmotion", "world_symphony_of_sorcery_riku,$can_infinite_jump", "world_symphony_of_sorcery_riku,$can_pole_jump", "world_symphony_of_sorcery_riku,^$can_sliding_dash"],
         "visibility_rules": ["opt_riku"],
         "chest_unopened_img": "images/icons/chest_closed.png",
         "chest_opened_img": "images/icons/chest_opened.png",
@@ -303,7 +303,7 @@
     },
     {
         "name": "Symphony of Sorcery Snowgleam Wood [Riku]",
-        "access_rules": ["world_symphony_of_sorcery_riku,high_jump,rail_slide", "world_symphony_of_sorcery_riku,double_flight,rail_slide", "world_symphony_of_sorcery_riku,flowmotion", "world_symphony_of_sorcery_riku,rail_slide,$can_infinite_jump", "world_symphony_of_sorcery_riku,rail_slide,$can_pole_jump"],
+        "access_rules": ["world_symphony_of_sorcery_riku,high_jump,rail_slide", "world_symphony_of_sorcery_riku,double_flight,rail_slide", "world_symphony_of_sorcery_riku,flowmotion", "world_symphony_of_sorcery_riku,rail_slide,$can_infinite_jump", "world_symphony_of_sorcery_riku,rail_slide,$can_pole_jump", "world_symphony_of_sorcery_riku,rail_slide,^$can_sliding_dash"],
         "visibility_rules": ["opt_riku"],
         "chest_unopened_img": "images/icons/chest_closed.png",
         "chest_opened_img": "images/icons/chest_opened.png",

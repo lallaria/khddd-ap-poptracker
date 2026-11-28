@@ -524,6 +524,7 @@
             },
             {
                 "name": "Back Streets Thunder",
+                "access_rules": ["^$has_horizontal_mobility"],
                 "sections": [
                     {
                         "name": "Traverse Town Back Streets Thunder [Riku]"
