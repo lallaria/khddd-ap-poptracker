@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/lallaria/khddd-ap-poptracker/compare/v0.4.0...v0.4.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* **tracker:** fix some logic and remove linkboards when vanilla ([ce6bdc1](https://github.com/lallaria/khddd-ap-poptracker/commit/ce6bdc14c5fc80fd61ccfad20e8ba9357c931be6))
+* **tracker:** regenerate against the apworld's event table and vanilla link boards ([30526ba](https://github.com/lallaria/khddd-ap-poptracker/commit/30526ba38f6a946c641bd364a67839d99a24ccee))
+
 ## [0.4.0](https://github.com/lallaria/khddd-ap-poptracker/compare/v0.3.4...v0.4.0) (2026-11-28)
 
 
