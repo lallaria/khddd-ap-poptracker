@@ -1,6 +1,14 @@
 {
   "versions": [
     {
+      "package_version": "0.4.2",
+      "download_url": "https://github.com/lallaria/khddd-ap-poptracker/releases/download/v0.4.2/khddd-ap-tracker.zip",
+      "sha256": "1b380417899d2dcb9f055554ef1f01a6353a0e39f1385d94bc11cbc8aa6f86ed",
+      "changelog": [
+        "$CHANGELOG_BODY"
+      ]
+    },
+    {
       "package_version": "0.4.1",
       "download_url": "https://github.com/lallaria/khddd-ap-poptracker/releases/download/v0.4.1/khddd-ap-tracker.zip",
       "sha256": "daa60d60937368075ee156fff788b3abdbc07f429394bd1caf692d4d469f31b0",
