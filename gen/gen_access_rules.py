@@ -1,4 +1,6 @@
-"""Generates access_rules and visibility_rules in locations/locations.json from the apworld's Rules.py.
+"""Generates access_rules and visibility_rules in the locations files from the apworld's Rules.py.
+
+Each AP region is a top-level location, and each world's regions share locations/<character>/<world>.json.
 
 Usage: <source>/Archipelago/venv/Scripts/python gen/gen_access_rules.py
 
@@ -20,15 +22,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(sys.prefix).parent))  # the venv sits in the Archipelago checkout
 
 from worlds import khddd
-from gen_location_mapping import BOARD_ROOT, OPEN_SEGMENT, gate_nodes
+from gen_location_mapping import BOARD_ROOT, OPEN_SEGMENT, gate_nodes, location_file, region_parents
 
 atexit.unregister(input)  # some apworlds register an exit prompt on import
 
 REPO = Path(__file__).resolve().parent.parent
-LOCATIONS_JSON = REPO / "locations" / "locations.json"
+LOCATIONS_DIR = REPO / "locations"
+INIT_LUA = REPO / "scripts" / "init.lua"
+# a top-level location that is no AP region stays in its file; from the single file before the split it goes here
+UNSPLIT_FILE = "locations/locations.json"
+OTHER_FILE = "locations/overworld.json"
 LOCATION_MAPPING = REPO / "scripts" / "autotracking" / "location_mapping.lua"
 ITEM_MAPPING = REPO / "scripts" / "autotracking" / "item_mapping.lua"
 LOGIC_LUA = REPO / "scripts" / "logic" / "logic.lua"
+RECIPE_STYLES_LUA = "RECIPE_STYLES"
 EVENT_LOCATION = "Cleared"
 
 # option -> value domain; emblem_reqs is folded to 0 / "1 or more"
@@ -67,14 +74,20 @@ TOGGLE_CODES = {
 COUNT_OPTION_CODES = {"emblem_reqs": "opt_emblem_reqs", "recipe_reqs": "opt_recipe_reqs"}
 # (item, option) count comparisons with a dedicated Lua function
 COUNT_HELPERS = {("Lucky Emblem", "emblem_reqs"): "$has_emblems"}
-# Rules.py helper -> Lua $ function; other helpers are inlined from their body
+# Rules.py helper -> Lua function, ^$ when it involves a logic option; other helpers are inlined from their body
 HELPERS = {
     "can_infinite_jump": "$can_infinite_jump",
     "can_pole_jump": "$can_pole_jump",
     "can_glide": "$can_glide",
     "post_office_access": "$post_office_access",
     "has_required_recipes": "$has_recipes",
+    "has_vertical_mobility": "$has_vertical_mobility",
+    "has_horizontal_mobility": "^$has_horizontal_mobility",
+    "can_sliding_dash": "^$can_sliding_dash",
+    "has_rising_wing": "^$has_rising_wing",
 }
+# logic option -> setting code; a rule ANDed with its OptionFilter becomes an optional term, yellow while it is off
+LOGIC_OPTION_CODES = {"glitched": "opt_glitched", "slidedash": "opt_slidedash", "riku_links": "opt_riku_links"}
 COUNTING_HELPERS = {"has_x_sora_worlds": "$has_sora_worlds", "has_x_riku_worlds": "$has_riku_worlds"}
 # Rules.py helper returning {node: rule} for the rolled link board gates; gate_contributions adds those rules
 GATE_RULES_HELPER = "gate_rules"
@@ -276,7 +289,7 @@ def option_combo_to_rules(branches):
 # --- rule combo over piece strings -------------------------------------------------------------------
 
 def split_piece(text):
-    if text.startswith(("$", "^", "@")):
+    if text.startswith(("$", "^", "@", "[")):
         return text, None
     code, _, count = text.partition(":")
     return code, int(count) if count else 1
@@ -412,7 +425,21 @@ class Translator:
             return combine(self.rule(node.left, env), self.rule(node.right, env))
         if isinstance(node, ast.Call):
             return self.call_rule(node, env)
+        if isinstance(node, (ast.Name, ast.List, ast.Tuple)):
+            return self.option_filters(self.concrete(node, env), node)
         raise ValueError(f"unsupported rule expression: {ast.unparse(node)}")
+
+    @staticmethod
+    def option_filters(filters, node):
+        """Optional terms for the OptionFilters a rule is ANDed with; only logic options turned on are supported."""
+        names = {option: name for name, option in khddd.Options.KHDDDOptions.type_hints.items()}
+        terms = []
+        for option_filter in filters:
+            name = names.get(getattr(option_filter, "option", None))
+            if name not in LOGIC_OPTION_CODES or option_filter.operator != "eq" or not option_filter.value:
+                raise ValueError(f"unsupported option filter in {ast.unparse(node)}: {option_filter}")
+            terms.append(f"[{LOGIC_OPTION_CODES[name]}]")
+        return [terms]
 
     def count_rule(self, name, node, env):
         """Rule combo for owning as many of the item as node says."""
@@ -443,6 +470,8 @@ class Translator:
         args = node.args
         if name == "True_":
             return [[]]
+        if name == "False_":
+            return []
         if name == "Has":
             code = self.item_code(self.concrete(args[0], env))
             return [[code]] if code else []
@@ -506,7 +535,7 @@ class Translator:
                     env[target] = self.concrete(statement.value, env)
                 elif isinstance(statement.value, ast.Call) and ast.unparse(statement.value.func) == GATE_RULES_HELPER:
                     env[target] = GATE_RULES
-                elif isinstance(statement.value, ast.Call):
+                elif isinstance(statement.value, (ast.Call, ast.BinOp)):
                     env[target] = [(guard, self.rule(statement.value, env))]
             elif isinstance(statement, ast.AugAssign) and isinstance(statement.op, ast.BitAnd):
                 env[statement.target.id] = env[statement.target.id] + [(guard, self.rule(statement.value, env))]
@@ -640,7 +669,7 @@ def region_rules(region, ap_regions, translator):
     return access, option_combo_to_rules(guard_combo(existence))
 
 
-# --- locations.json ------------------------------------------------------------------------------
+# --- locations files -----------------------------------------------------------------------------
 
 def load_mapping(path, pattern):
     return {int(m.group(1)): m.group(2) for m in re.finditer(pattern, path.read_text(encoding="utf-8"), re.M)}
@@ -794,12 +823,98 @@ def descendants(nodes):
         yield from descendants(node.get("children", []))
 
 
+def init_location_files():
+    return re.findall(r'Tracker:AddLocations\("([^"]+)"\)', INIT_LUA.read_text(encoding="utf-8"))
+
+
+def read_locations():
+    """Every top-level location from the files init.lua loads and any other under locations/, and {name: its file}."""
+    found = sorted(path.relative_to(REPO).as_posix() for path in LOCATIONS_DIR.rglob("*.json"))
+    tree, sources = [], {}
+    for rel in dict.fromkeys(init_location_files() + found):
+        if not (REPO / rel).exists():
+            continue
+        for node in json.loads((REPO / rel).read_text(encoding="utf-8")):
+            tree.append(node)
+            sources[node["name"]] = rel
+    return tree, sources
+
+
+def write_locations(tree, sources, parents, regions):
+    """Writes each top-level location to its region's file, ordered like the apworld's region table, and removes the
+    files left empty; returns the files written."""
+    order = {region: index for index, region in enumerate(regions)}
+    files = defaultdict(list)
+    for node in tree:
+        name = node["name"]
+        rel = location_file(name, parents) if name in order else sources.get(name, OTHER_FILE)
+        files[OTHER_FILE if rel == UNSPLIT_FILE else rel].append(node)
+    for rel, nodes in files.items():
+        nodes.sort(key=lambda node: order.get(node["name"], len(order)))
+        (REPO / rel).parent.mkdir(parents=True, exist_ok=True)
+        (REPO / rel).write_text(dumps(nodes) + "\n", encoding="utf-8", newline="\n")
+    for rel in sorted(set(sources.values()) - set(files)):
+        (REPO / rel).unlink()
+        print(f"removed {rel}")
+    return sorted(files)
+
+
+def carry_markers(tree, location_paths):
+    """Takes map_locations off each location whose sections all moved to one other location; returns
+    {new location path: map_locations} for main to put there once it exists."""
+    carried = {}
+    for prefix, node in walk_paths(tree):
+        sections = node.get("sections", [])
+        if not node.get("map_locations") or not sections:
+            continue
+        if any("ref" in section or section.get("name") not in location_paths for section in sections):
+            continue
+        targets = {location_paths[section["name"]].rpartition("/")[0] for section in sections}
+        path = prefix + node["name"]
+        if len(targets) == 1 and path not in targets:
+            carried[targets.pop()] = node.pop("map_locations")
+    return carried
+
+
+def walk_paths(nodes, prefix=""):
+    for node in nodes:
+        yield prefix, node
+        yield from walk_paths(node.get("children", []), f"{prefix}{node['name']}/")
+
+
+def retarget_refs(tree, location_paths):
+    """Points each ref that no longer names a section at the check its last segment names, if that moved."""
+    existing = {f"{prefix}{node['name']}/{section.get('name', '')}"
+                for prefix, node in walk_paths(tree) for section in node.get("sections", [])}
+    for _, node in walk_paths(tree):
+        for section in node.get("sections", []):
+            ref = section.get("ref")
+            moved = location_paths.get(ref.rpartition("/")[2]) if ref and ref not in existing else None
+            if moved:
+                print(f"retargeting {ref} -> {moved}")
+                section["ref"] = moved
+
+
+def check_recipe_styles(item_codes):
+    """Warns where the recipe codes per style in logic.lua, which has_rising_wing counts, differ from the apworld's."""
+    try:
+        by_style = khddd.Items.get_recipes_by_style
+    except AttributeError:  # apworlds before recipe styles
+        return
+    block = re.search(rf"{RECIPE_STYLES_LUA} = \{{(.*?)\n\}}", LOGIC_LUA.read_text(encoding="utf-8"), re.S).group(1)
+    for style, listed in re.findall(r"(\w+) = \{([^}]*)\}", block):
+        wanted = {item_codes.get(data.code) for data in by_style(style).values()}
+        if set(re.findall(r'"([^"]+)"', listed)) != wanted:
+            warn(f"{RECIPE_STYLES_LUA}.{style} in logic.lua should list {sorted(wanted)}")
+
+
 def main():
-    khddd.Regions.set_region_table()
+    parents = region_parents()
     ap_regions = khddd.Regions.region_data_table  # rebound by set_region_table; the package's copy stays empty
     item_codes = load_mapping(ITEM_MAPPING, r'^\s*\[(\d+)\]\s*=\s*\{\s*\{\s*"([^"]+)"')
     section_paths = load_mapping(LOCATION_MAPPING, r'^\s*\[(\d+)\]\s*=\s*\{\s*\{\s*"@([^"]+)"')
     location_paths = {}
+    moved = []
     for name, data in khddd.location_data_table.items():
         if data.code is None:  # no AP id; hidden sections that board_gate counts
             location_paths[name] = f"{data.region}/{EVENT_LOCATION}/{name}"
@@ -807,17 +922,29 @@ def main():
         path = section_paths.get(data.code)
         if path is None:
             warn(f"{name!r} ({data.code}) is missing from location_mapping.lua; rerun gen_location_mapping.py")
+        elif path.partition("/")[0] != data.region:
+            moved.append(f"  {name} ({path.partition('/')[0]} -> {data.region})")
         else:
             location_paths[name] = path
+    if moved:
+        sys.exit("location_mapping.lua predates these region moves; run gen_location_mapping.py first:\n"
+                 + "\n".join(moved))
     world_events = {location_paths[name]
                     for name in khddd.location_name_groups["Sora Worlds"] | khddd.location_name_groups["Riku Worlds"]}
-    listed = set(re.findall(rf'"@([^"]+/{EVENT_LOCATION}/[^"]+)"', LOGIC_LUA.read_text(encoding="utf-8")))
+    logic_lua = LOGIC_LUA.read_text(encoding="utf-8")
+    listed = set(re.findall(rf'"@([^"]+/{EVENT_LOCATION}/[^"]+)"', logic_lua))
     for path in sorted(world_events - listed):
         warn(f"{path!r} is missing from WORLD_EVENTS in logic.lua")
     for path in sorted(listed - world_events):
         warn(f"{path!r} is in WORLD_EVENTS in logic.lua but not the apworld's world groups")
+    for block in re.findall(r"clears = \{([^}]*)\}", logic_lua):
+        for name in re.findall(r'"([^"]+)"', block):
+            if getattr(khddd.location_data_table.get(name), "code", None) is None:
+                warn(f"WORLD_EVENTS clears {name!r} in logic.lua is not an AP check")
+    check_recipe_styles(item_codes)
 
-    tree = json.loads(LOCATIONS_JSON.read_text(encoding="utf-8"))
+    tree, sources = read_locations()
+    carried = carry_markers(tree, location_paths)
     for path in remove_stale_sections(tree, location_paths):
         print(f"removing {path}")
     for path in location_paths.values():
@@ -825,6 +952,14 @@ def main():
         sections = tree_node(tree, names).setdefault("sections", [])
         if not any(section.get("name") == section_name for section in sections):
             sections.append({"name": section_name})
+    for path, markers in carried.items():
+        node = tree_node(tree, path.split("/"))
+        if "map_locations" in node:
+            warn(f"{path!r} already has map_locations; the ones from its old location are dropped")
+        else:
+            print(f"moving map_locations to {path}")
+            node["map_locations"] = markers
+    retarget_refs(tree, location_paths)
     for names, refs in board_overviews(location_paths).items():
         tree_node(tree, list(names))["sections"] = refs
 
@@ -834,8 +969,7 @@ def main():
         translator.contributions[("location", name)].append((guard, rule))
 
     top_level = {node["name"] for node in tree}
-    regions = {region: region_rules(region, ap_regions, translator)
-               for region in top_level | {data.region for data in khddd.location_data_table.values()}}
+    regions = {region: region_rules(region, ap_regions, translator) for region in top_level}
     for node in tree:
         access, visibility = regions[node["name"]]
         set_rules(node, nontrivial(access), nontrivial(visibility))
@@ -852,11 +986,7 @@ def main():
             access = product(access, contribution_rule(guard, rule, existence))
         if not access:
             raise ValueError(f"{name!r} ended up unreachable under every option")
-        if names[0] == data.region:
-            visibility = option_combo_to_rules(assuming(existence, region_guard(data.region)))
-        else:  # no ancestor carries the region's rules
-            access = product(regions[data.region][0], access)
-            visibility = option_combo_to_rules(assuming(guard_and(region_guard(data.region), existence), True))
+        visibility = option_combo_to_rules(assuming(existence, region_guard(data.region)))
         sections = section_rules[tuple(names)]
         if section_name in sections:
             warn(f"{name!r} shares the tracker section {path} with another location; rules are ANDed")
@@ -870,15 +1000,25 @@ def main():
             shared_rules(child, path, section_rules, shared)
             place_rules(child, path, section_rules, shared)
 
+    chained = {entrance for region in top_level | {data.region for data in khddd.location_data_table.values()}
+               if region in ap_regions for entrance in region_chain(ap_regions, region)}
     for kind, name in translator.contributions:
         if kind == "location" and name not in location_paths:
             warn(f"rules for {name!r} were dropped (no tracker location)")
-        if kind == "entrance" and name not in top_level:
-            warn(f"rules for entrance {name!r} were dropped (no top-level node)")
+        if kind == "entrance" and name not in chained:
+            warn(f"rules for entrance {name!r} were dropped (no tracker location behind it)")
 
-    LOCATIONS_JSON.write_text(dumps(tree) + "\n", encoding="utf-8", newline="\n")
+    written = write_locations(tree, sources, parents, ap_regions)
+    loaded = init_location_files()
+    for rel in sorted(set(written) - set(loaded)):
+        warn(f"init.lua does not load {rel}")
+    for rel in sorted(set(loaded) - set(written)):
+        warn(f"init.lua loads {rel}, which holds no location")
+    ut_files = khddd.KHDDDWorld.tracker_world.get("map_page_locations")
+    if sorted([ut_files] if isinstance(ut_files, str) else ut_files or []) != written:
+        warn(f"the apworld's tracker_world map_page_locations should list {written}")
     rule_count = sum("access_rules" in child for node in tree for child in descendants(node.get("children", [])))
-    print(f"wrote {LOCATIONS_JSON.name}: {rule_count} locations with access rules, {len(WARNINGS)} warnings")
+    print(f"wrote {len(written)} locations files: {rule_count} locations with access rules, {len(WARNINGS)} warnings")
 
 
 if __name__ == "__main__":

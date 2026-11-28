@@ -9,8 +9,8 @@ Download the zip folder from the latest release and place it in the `packs` fold
 ## Variants
 
 Pick one when loading the pack: Maps, Items & Link Boards (the default), Maps & Items, Items Only, or
-Link Boards Only. The variants with items place them along the bottom or in a
-column on the left, picked by the "Items along the bottom" setting.
+Link Boards Only. The variants with items show them in a column on the left, or along the bottom
+with the "Items along the bottom" setting, which Reset leaves alone.
 
 ## Settings
 
@@ -19,6 +19,9 @@ The Sora and Riku pictures above the world icons pick the characters in play. Th
 Ventus Nightmare, level checks, link board checks, fast go mode, recipes required and Lucky Emblems
 required. Chest logic and which locations are shown following these settings. When connected to
 Archipelago they should be filled automatically.
+
+The Logic group in the same window holds the apworld's logic options: Slide Dash logic, Rising Wing
+logic and glitched logic. With one off, checks that need it show yellow: possible, but out of logic.
 
 The green number on a world icon counts that world's unchecked checks that are in logic, including
 ones without a map pin.
@@ -51,39 +54,19 @@ Archipelago checkout, so run them with that checkout's venv:
 ```
 
 The first regenerates `scripts/autotracking/location_mapping.lua`; the second rewrites the
-`access_rules` and `visibility_rules` in `locations/locations.json`, adding nodes for new locations
+`access_rules` and `visibility_rules` in the locations files, adding nodes for new locations
 (without map positions) and moving sections whose path changed, such as a board node whose gate did.
-Renamed locations need their node renamed by hand first so map positions are kept.
+A location whose checks all move to another region takes its map positions along; otherwise renamed
+locations need their node renamed by hand first so map positions are kept.
+
+Like the apworld, each AP region is its own top-level location, gated on its whole entrance chain:
+Traverse Town Plaza [Sora] sits between Traverse Town [Sora] and Traverse Town 2 [Sora]. A world's
+regions share one file, `locations/<sora|riku>/<world>.json`, and Destiny Islands, Levels, Link
+Boards and Overworld have their own. `scripts/init.lua` loads each file, and the apworld's
+`tracker_world["map_page_locations"]` lists them for Universal Tracker; the generator warns when
+either is missing one.
 
 `gen/gen_link_board_grid.py` builds the Link Boards grid: the `Link Boards` map image and
 its markers, the gate overlays in `images/spirits`, `layouts/link_boards.json` and
 `scripts/link_board_spirits.lua`, plus Universal Tracker's labelled copy of the image and
 `maps/ut_maps.json`. It shouldn't need to be rerun ever but keeping just in case.
-
-### Map editor
-
-I vibecoded the **** out of this tool.  It is **NOT** included in any poptracker pack.  It exists
-so that I didn't have to open up paint to move a check, like one of those crappy old school html editors.
-It changes **ONLY** `locations/locations.json` and `maps/maps.json`, and I have verified that it doesn't look like crap.
-
-`tools/mapper` is a local web UI for placing locations on maps.  It requires node.js
-
-```bash
-node tools/mapper/server.mjs
-```
-
-It opens in the browser. Pick a map (listed by layout tab), pick a location, and click the map to
-set its `map_locations`; Save writes `maps/maps.json` and `locations/locations.json` in the
-generators' format, onto whatever is on disk at that moment. "Replace image…" swaps a map's image
-and moves its markers along: drag and scale the old image over the new one, or click matching
-landmarks on both. "Add map…" appends a map to `maps.json` and can give it a tab. "Edit tabs" adds,
-reorders, renames, moves and removes layout tabs, including sub-tabs under a tab; it rewrites
-`layouts/tracker.json` in its current style and refuses files with comments. "Add summary
-location…" makes one location per world (or any tab) whose sections `ref` that world's checks, for
-an overworld map: its marker shows whether anything there is available. Summaries live in their
-own top-level location (`Overworld` by default), which the generators and world counters leave
-alone; rebuild them after the generators add checks. For chests on top of each other, Ctrl+click
-or Shift+click several locations, then click the map: that makes one location beside them whose
-sections `ref` their checks, and their own markers on that map go. The checks stay where the
-generators put them, so a regen keeps the group. Press `?` in the tool for its shortcuts.
-Tests: `node --test "tools/mapper/test/*.test.mjs"`.

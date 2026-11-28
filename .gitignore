@@ -4,3 +4,5 @@ todo.*
 .idea
 .venv/
 dist/
+rule-fixes.*
+**/__pycache__/**
