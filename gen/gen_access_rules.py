@@ -511,13 +511,16 @@ class Translator:
     def collect(self):
         self.block(self.functions["set_rules"].body, {}, True)
 
-    def block(self, statements, env, guard):
-        """Walks statements under a path guard; returns the guard under which execution falls through."""
+    def block(self, statements, env, guard, private=True):
+        """Walks statements under a path guard; returns the guard under which execution falls through.
+
+        private: only code under this guard reads env, so concrete assignments may bind in it.
+        """
         for statement in statements:
             if guard is False:
                 break
             if isinstance(statement, ast.If):
-                guard = self.if_statement(statement, env, guard)
+                guard = self.if_statement(statement, env, guard, private)
             elif isinstance(statement, ast.For):
                 targets = statement.target.elts if isinstance(statement.target, ast.Tuple) else [statement.target]
                 for value in self.concrete(statement.iter, env):
@@ -527,10 +530,12 @@ class Translator:
                     self.block(statement.body, scope, guard)
             elif isinstance(statement, ast.Continue):
                 return False
+            elif isinstance(statement, ast.FunctionDef):
+                self.functions[statement.name] = statement
             elif isinstance(statement, ast.Assign) and isinstance(statement.targets[0], ast.Name):
                 target = statement.targets[0].id
                 if not self.uses_seed(statement.value):
-                    if guard is not True:
+                    if not private:
                         raise ValueError(f"assignment under an option test: {ast.unparse(statement)}")
                     env[target] = self.concrete(statement.value, env)
                 elif isinstance(statement.value, ast.Call) and ast.unparse(statement.value.func) == GATE_RULES_HELPER:
@@ -543,14 +548,14 @@ class Translator:
                 self.call_statement(statement.value, env, guard)
         return guard
 
-    def if_statement(self, statement, env, guard):
+    def if_statement(self, statement, env, guard, private):
         test = self.guard(statement.test, env)
         if isinstance(test, bool):
-            return self.block(statement.body if test else statement.orelse, env, guard)
+            return self.block(statement.body if test else statement.orelse, env, guard, private)
         body_guard = guard_and(guard, test)
         else_guard = guard_and(guard, guard_not(test))
-        after_body = self.block(statement.body, env, body_guard)
-        after_else = self.block(statement.orelse, env, else_guard)
+        after_body = self.block(statement.body, env, body_guard, False)
+        after_else = self.block(statement.orelse, env, else_guard, False)
         if after_body is body_guard and after_else is else_guard:
             return guard
         return guard_or(after_body, after_else)
@@ -913,9 +918,11 @@ def main():
     ap_regions = khddd.Regions.region_data_table  # rebound by set_region_table; the package's copy stays empty
     item_codes = load_mapping(ITEM_MAPPING, r'^\s*\[(\d+)\]\s*=\s*\{\s*\{\s*"([^"]+)"')
     section_paths = load_mapping(LOCATION_MAPPING, r'^\s*\[(\d+)\]\s*=\s*\{\s*\{\s*"@([^"]+)"')
+    events = khddd.Locations.event_location_table
+    all_locations = khddd.location_data_table | events
     location_paths = {}
     moved = []
-    for name, data in khddd.location_data_table.items():
+    for name, data in all_locations.items():
         if data.code is None:  # no AP id; hidden sections that board_gate counts
             location_paths[name] = f"{data.region}/{EVENT_LOCATION}/{name}"
             continue
@@ -929,14 +936,13 @@ def main():
     if moved:
         sys.exit("location_mapping.lua predates these region moves; run gen_location_mapping.py first:\n"
                  + "\n".join(moved))
-    world_events = {location_paths[name]
-                    for name in khddd.location_name_groups["Sora Worlds"] | khddd.location_name_groups["Riku Worlds"]}
+    world_events = {location_paths[name] for name in events}
     logic_lua = LOGIC_LUA.read_text(encoding="utf-8")
     listed = set(re.findall(rf'"@([^"]+/{EVENT_LOCATION}/[^"]+)"', logic_lua))
     for path in sorted(world_events - listed):
         warn(f"{path!r} is missing from WORLD_EVENTS in logic.lua")
     for path in sorted(listed - world_events):
-        warn(f"{path!r} is in WORLD_EVENTS in logic.lua but not the apworld's world groups")
+        warn(f"{path!r} is in WORLD_EVENTS in logic.lua but not the apworld's event_location_table")
     for block in re.findall(r"clears = \{([^}]*)\}", logic_lua):
         for name in re.findall(r'"([^"]+)"', block):
             if getattr(khddd.location_data_table.get(name), "code", None) is None:
@@ -975,7 +981,7 @@ def main():
         set_rules(node, nontrivial(access), nontrivial(visibility))
 
     section_rules = defaultdict(dict)  # location path -> section -> (access, visibility)
-    for name, data in khddd.location_data_table.items():
+    for name, data in all_locations.items():
         path = location_paths.get(name)
         if path is None:
             continue
@@ -1000,7 +1006,7 @@ def main():
             shared_rules(child, path, section_rules, shared)
             place_rules(child, path, section_rules, shared)
 
-    chained = {entrance for region in top_level | {data.region for data in khddd.location_data_table.values()}
+    chained = {entrance for region in top_level | {data.region for data in all_locations.values()}
                if region in ap_regions for entrance in region_chain(ap_regions, region)}
     for kind, name in translator.contributions:
         if kind == "location" and name not in location_paths:
