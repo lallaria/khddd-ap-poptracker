@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.5.0](https://github.com/lallaria/khddd-ap-poptracker/compare/v0.4.0...v0.5.0) (2026-11-28)
+## [0.4.0](https://github.com/lallaria/khddd-ap-poptracker/compare/v0.3.4...v0.4.0) (2026-11-28)
 
 
 ### ⚠ BREAKING CHANGES
