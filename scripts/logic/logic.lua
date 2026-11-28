@@ -220,6 +220,39 @@ local function world_cleared(world)
     return false
 end
 
+-- each Cleared event follows its world's clear checks; checking the event by hand sticks until they change
+local world_of_clear = {}
+for _, worlds in ipairs(WORLD_EVENTS) do
+    for _, world in ipairs(worlds) do
+        for _, name in ipairs(world.clears) do
+            world_of_clear[name] = world
+        end
+    end
+end
+local changed_worlds = {}
+
+ScriptHost:AddOnLocationSectionChangedHandler("world events", function(section)
+    local world = world_of_clear[section.FullID:match("[^/]+$")]
+    if world then
+        changed_worlds[world] = true
+    end
+end)
+
+-- written a frame later: a save load or BulkUpdate end emits section changes while still in bulk mode
+ScriptHost:AddOnFrameHandler("world events", function()
+    if next(changed_worlds) == nil then
+        return
+    end
+    local worlds = changed_worlds
+    changed_worlds = {}
+    for world in pairs(worlds) do
+        local event = Tracker:FindObjectForCode(world.event)
+        if event then
+            event.AvailableChestCount = world_cleared(world) and 0 or event.ChestCount
+        end
+    end
+end)
+
 -- the character's worlds already cleared, then the rest by whether their Cleared event is in logic or a sequence break
 local function count_worlds(character)
     local cleared, normal, sequence_break = 0, 0, 0
