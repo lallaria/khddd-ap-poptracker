@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.2](https://github.com/lallaria/khddd-ap-poptracker/compare/v0.4.1...v0.4.2) (2026-11-28)
+
+
+### Bug Fixes
+
+* **chests:** forgor this ([d950f91](https://github.com/lallaria/khddd-ap-poptracker/commit/d950f91352154d3b00664867109a573596855824))
+* **tracker:** check off a world's Cleared event once its clear checks are collected ([81c1a4f](https://github.com/lallaria/khddd-ap-poptracker/commit/81c1a4f7c193389d4e59a1d31965e97da366c6fc))
+
 ## [0.4.1](https://github.com/lallaria/khddd-ap-poptracker/compare/v0.4.0...v0.4.1) (2026-11-28)
 
 
