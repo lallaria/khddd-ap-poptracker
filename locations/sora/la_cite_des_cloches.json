@@ -31,6 +31,13 @@
                     {
                         "name": "La Cite des Cloches Zolephant Recipe Reward [Sora]"
                     }
+                ],
+                "map_locations": [
+                    {
+                        "map": "La Cité des Cloches [Sora]",
+                        "x": 943,
+                        "y": 1595
+                    }
                 ]
             },
             {
@@ -58,8 +65,8 @@
                 "map_locations": [
                     {
                         "map": "La Cité des Cloches [Sora]",
-                        "x": 934,
-                        "y": 1596
+                        "x": 998,
+                        "y": 2098
                     }
                 ]
             },
