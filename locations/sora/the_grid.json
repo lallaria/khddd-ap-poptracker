@@ -235,6 +235,7 @@
             },
             {
                 "name": "Docks Eaglider Recipe",
+                "access_rules": ["@The Grid Throughput [Sora]/Cleared/The Grid Cleared [Sora]"],
                 "sections": [
                     {
                         "name": "The Grid Docks Eaglider Recipe [Sora]"
@@ -250,6 +251,7 @@
             },
             {
                 "name": "Docks Candy Goggles",
+                "access_rules": ["@The Grid Throughput [Sora]/Cleared/The Grid Cleared [Sora]"],
                 "sections": [
                     {
                         "name": "The Grid Docks Candy Goggles [Sora]"
@@ -265,6 +267,7 @@
             },
             {
                 "name": "Docks Paint Gun: Black",
+                "access_rules": ["@The Grid Throughput [Sora]/Cleared/The Grid Cleared [Sora]"],
                 "sections": [
                     {
                         "name": "The Grid Docks Paint Gun: Black [Sora]"
@@ -325,6 +328,7 @@
             },
             {
                 "name": "City Drop-Me-Not",
+                "access_rules": ["@The Grid Throughput [Sora]/Cleared/The Grid Cleared [Sora]"],
                 "sections": [
                     {
                         "name": "The Grid City Drop-Me-Not [Sora]"

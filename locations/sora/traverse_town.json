@@ -94,7 +94,7 @@
             },
             {
                 "name": "Second District Confetti Candy",
-                "access_rules": ["high_jump", "$can_infinite_jump"],
+                "access_rules": ["high_jump", "superglide", "$can_infinite_jump"],
                 "sections": [
                     {
                         "name": "Traverse Town Second District Confetti Candy [Sora]"
@@ -110,7 +110,7 @@
             },
             {
                 "name": "Second District Balloon",
-                "access_rules": ["high_jump", "$can_infinite_jump"],
+                "access_rules": ["high_jump", "superglide", "$can_infinite_jump"],
                 "sections": [
                     {
                         "name": "Traverse Town Second District Balloon [Sora]"
@@ -126,7 +126,7 @@
             },
             {
                 "name": "Second District Hi-Potion",
-                "access_rules": ["high_jump", "$can_infinite_jump"],
+                "access_rules": ["high_jump", "superglide", "$can_infinite_jump"],
                 "sections": [
                     {
                         "name": "Traverse Town Second District Hi-Potion [Sora]"
@@ -436,7 +436,7 @@
             },
             {
                 "name": "Fountain Plaza Rampant Fantasy",
-                "access_rules": ["superglide", "$has_vertical_mobility"],
+                "access_rules": ["$has_vertical_mobility"],
                 "sections": [
                     {
                         "name": "Traverse Town Fountain Plaza Rampant Fantasy [Sora]"

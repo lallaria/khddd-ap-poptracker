@@ -755,7 +755,7 @@
             },
             {
                 "name": "Catacombs Royal Cake",
-                "access_rules": ["^$has_horizontal_mobility", "$can_glide"],
+                "access_rules": ["$has_vertical_mobility", "^$has_horizontal_mobility", "$can_glide"],
                 "sections": [
                     {
                         "name": "La Cite des Cloches Catacombs Royal Cake [Sora]"

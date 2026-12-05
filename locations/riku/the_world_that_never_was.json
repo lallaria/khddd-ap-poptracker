@@ -32,7 +32,7 @@
             },
             {
                 "name": "Ansem II Defeated",
-                "access_rules": ["flowmotion,air_slide", "rail_slide,air_slide"],
+                "access_rules": ["flowmotion", "rail_slide"],
                 "chest_unopened_img": "images/icons/nightmare.png",
                 "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
@@ -43,7 +43,7 @@
             },
             {
                 "name": "Young Xehanort Defeated",
-                "access_rules": ["opt_goal_lucky_emblems", "opt_riku,meow_wow_recipe,komory_bat_recipe,recusant_sigil,rail_slide,$opt_off|opt_sora,$has_emblems,$has_recipes", "opt_riku,meow_wow_recipe,komory_bat_recipe,recusant_sigil,flowmotion,$opt_off|opt_sora,$has_emblems,$has_recipes", "rail_slide,opt_sora,opt_riku,@The World That Never Was [Sora]/Xemnas Bonus Slot 1/The World That Never Was Xemnas Bonus Slot 1 [Sora]", "rail_slide,meow_wow_recipe,komory_bat_recipe,recusant_sigil,@The World That Never Was [Sora]/Xemnas Bonus Slot 1/The World That Never Was Xemnas Bonus Slot 1 [Sora],$has_emblems,$has_recipes", "flowmotion,opt_sora,opt_riku,@The World That Never Was [Sora]/Xemnas Bonus Slot 1/The World That Never Was Xemnas Bonus Slot 1 [Sora]", "flowmotion,meow_wow_recipe,komory_bat_recipe,recusant_sigil,@The World That Never Was [Sora]/Xemnas Bonus Slot 1/The World That Never Was Xemnas Bonus Slot 1 [Sora],$has_emblems,$has_recipes"],
+                "access_rules": ["opt_goal_lucky_emblems", "opt_riku,meow_wow_recipe,komory_bat_recipe,recusant_sigil,rail_slide,$opt_off|opt_sora,$has_recipes,$has_emblems", "opt_riku,meow_wow_recipe,komory_bat_recipe,recusant_sigil,flowmotion,$opt_off|opt_sora,$has_recipes,$has_emblems", "rail_slide,opt_sora,opt_riku,@The World That Never Was [Sora]/Xemnas Bonus Slot 1/The World That Never Was Xemnas Bonus Slot 1 [Sora]", "rail_slide,meow_wow_recipe,komory_bat_recipe,recusant_sigil,@The World That Never Was [Sora]/Xemnas Bonus Slot 1/The World That Never Was Xemnas Bonus Slot 1 [Sora],$has_recipes,$has_emblems", "flowmotion,opt_sora,opt_riku,@The World That Never Was [Sora]/Xemnas Bonus Slot 1/The World That Never Was Xemnas Bonus Slot 1 [Sora]", "flowmotion,meow_wow_recipe,komory_bat_recipe,recusant_sigil,@The World That Never Was [Sora]/Xemnas Bonus Slot 1/The World That Never Was Xemnas Bonus Slot 1 [Sora],$has_recipes,$has_emblems"],
                 "visibility_rules": ["opt_goal_final_boss", "opt_goal_lucky_emblems"],
                 "chest_unopened_img": "images/icons/nightmare.png",
                 "chest_opened_img": "images/icons/nightmare_opened.png",
@@ -434,7 +434,7 @@
             },
             {
                 "name": "Delusive Beginning Second Elixir",
-                "access_rules": ["flowmotion", "high_jump", "double_flight", "$can_infinite_jump"],
+                "access_rules": ["flowmotion", "high_jump", "double_flight", "rail_slide,super_jump", "$can_infinite_jump", "$can_pole_jump", "^$has_rising_wing"],
                 "sections": [
                     {
                         "name": "The World That Never Was Delusive Beginning Second Elixir [Riku]"
@@ -450,7 +450,7 @@
             },
             {
                 "name": "Delusive Beginning Keeba Tiger Recipe",
-                "access_rules": ["flowmotion", "rail_slide", "high_jump", "$can_infinite_jump", "$can_pole_jump"],
+                "access_rules": ["flowmotion", "high_jump", "rail_slide,super_jump", "$can_infinite_jump", "$can_pole_jump", "^$has_rising_wing"],
                 "sections": [
                     {
                         "name": "The World That Never Was Delusive Beginning Keeba Tiger Recipe [Riku]"
@@ -496,7 +496,7 @@
             },
             {
                 "name": "Delusive Beginning Third Elixir",
-                "access_rules": ["flowmotion", "rail_slide", "high_jump", "$can_infinite_jump", "$can_pole_jump"],
+                "access_rules": ["flowmotion", "double_flight", "high_jump", "$can_infinite_jump"],
                 "sections": [
                     {
                         "name": "The World That Never Was Delusive Beginning Third Elixir [Riku]"
@@ -512,7 +512,7 @@
             },
             {
                 "name": "Ansem I Defeated",
-                "access_rules": ["flowmotion,air_slide", "rail_slide,air_slide"],
+                "access_rules": ["flowmotion", "rail_slide"],
                 "chest_unopened_img": "images/icons/nightmare.png",
                 "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
@@ -543,7 +543,7 @@
             },
             {
                 "name": "Anti Black Coat Nightmare Defeated",
-                "access_rules": ["flowmotion,air_slide", "rail_slide,air_slide"],
+                "access_rules": ["flowmotion", "rail_slide"],
                 "chest_unopened_img": "images/icons/nightmare.png",
                 "chest_opened_img": "images/icons/nightmare_opened.png",
                 "sections": [
@@ -554,7 +554,7 @@
             },
             {
                 "name": "Cleared",
-                "access_rules": ["flowmotion,air_slide", "rail_slide,air_slide"],
+                "access_rules": ["flowmotion", "rail_slide"],
                 "sections": [
                     {
                         "name": "The World That Never Was Cleared [Riku]"

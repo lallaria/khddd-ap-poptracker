@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import ast
 import atexit
+import copy
 import functools
 import inspect
 import itertools
@@ -72,6 +73,8 @@ TOGGLE_CODES = {
     "link_board_sanity": "opt_link_boards",
 }
 COUNT_OPTION_CODES = {"emblem_reqs": "opt_emblem_reqs", "recipe_reqs": "opt_recipe_reqs"}
+# KHDDDWorld property -> option whose setting code slot_data fills with the property's value
+OPTION_PROPERTIES = {"emblems_required": "emblem_reqs"}
 # (item, option) count comparisons with a dedicated Lua function
 COUNT_HELPERS = {("Lucky Emblem", "emblem_reqs"): "$has_emblems"}
 # Rules.py helper -> Lua function, ^$ when it involves a logic option; other helpers are inlined from their body
@@ -354,6 +357,26 @@ def union(a, b):
 
 # --- translating Rules.py --------------------------------------------------------------------------
 
+class Alias:
+    """A local bound to an option expression; its uses are translated as that expression."""
+
+    def __init__(self, node):
+        self.node = node
+
+
+class Inline(ast.NodeTransformer):
+    def __init__(self, names):
+        self.names = names
+
+    def visit_Name(self, node):
+        return self.names.get(node.id, node) if isinstance(node.ctx, ast.Load) else node
+
+
+def inline(node, names):
+    """Copy of node with each name in names replaced by its expression."""
+    return Inline(names).visit(copy.deepcopy(node)) if names else node
+
+
 class Translator:
     def __init__(self, item_codes, location_paths):
         self.item_codes = item_codes
@@ -371,11 +394,18 @@ class Translator:
         return any(isinstance(child, ast.Name) and child.id in ("options", "khdddworld") for child in ast.walk(node))
 
     @staticmethod
+    def resolve(node, env):
+        return inline(node, {name: value.node for name, value in env.items() if isinstance(value, Alias)})
+
+    @staticmethod
     def option_name(node):
         if isinstance(node, ast.Attribute) and node.attr == "value":
             node = node.value
-        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id == "options":
-            return node.attr
+        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+            if node.value.id == "options":
+                return node.attr
+            if node.value.id == "khdddworld":
+                return OPTION_PROPERTIES.get(node.attr)
         return None
 
     def guard(self, node, env):
@@ -506,7 +536,8 @@ class Translator:
             raise ValueError(f"unknown helper {name}")
         if len(function.body) != 1 or not isinstance(function.body[0], ast.Return):
             raise ValueError(f"helper {name} needs an entry in HELPERS")
-        return self.rule(function.body[0].value, env)
+        parameters = [argument.arg for argument in function.args.args]
+        return self.rule(inline(function.body[0].value, dict(zip(parameters, node.args))), env)
 
     def collect(self):
         self.block(self.functions["set_rules"].body, {}, True)
@@ -523,7 +554,7 @@ class Translator:
                 guard = self.if_statement(statement, env, guard, private)
             elif isinstance(statement, ast.For):
                 targets = statement.target.elts if isinstance(statement.target, ast.Tuple) else [statement.target]
-                for value in self.concrete(statement.iter, env):
+                for value in self.concrete(self.resolve(statement.iter, env), env):
                     scope = dict(env)
                     for target, item in zip(targets, value if len(targets) > 1 else [value]):
                         scope[target.id] = item
@@ -534,22 +565,25 @@ class Translator:
                 self.functions[statement.name] = statement
             elif isinstance(statement, ast.Assign) and isinstance(statement.targets[0], ast.Name):
                 target = statement.targets[0].id
-                if not self.uses_seed(statement.value):
+                value = self.resolve(statement.value, env)
+                option = self.option_name(value)
+                if option or not self.uses_seed(value):
                     if not private:
                         raise ValueError(f"assignment under an option test: {ast.unparse(statement)}")
-                    env[target] = self.concrete(statement.value, env)
-                elif isinstance(statement.value, ast.Call) and ast.unparse(statement.value.func) == GATE_RULES_HELPER:
+                    env[target] = Alias(value) if option else self.concrete(value, env)
+                elif isinstance(value, ast.Call) and ast.unparse(value.func) == GATE_RULES_HELPER:
                     env[target] = GATE_RULES
-                elif isinstance(statement.value, (ast.Call, ast.BinOp)):
-                    env[target] = [(guard, self.rule(statement.value, env))]
+                elif isinstance(value, (ast.Call, ast.BinOp)):
+                    env[target] = [(guard, self.rule(value, env))]
             elif isinstance(statement, ast.AugAssign) and isinstance(statement.op, ast.BitAnd):
-                env[statement.target.id] = env[statement.target.id] + [(guard, self.rule(statement.value, env))]
+                rule = self.rule(self.resolve(statement.value, env), env)
+                env[statement.target.id] = env[statement.target.id] + [(guard, rule)]
             elif isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call):
-                self.call_statement(statement.value, env, guard)
+                self.call_statement(self.resolve(statement.value, env), env, guard)
         return guard
 
     def if_statement(self, statement, env, guard, private):
-        test = self.guard(statement.test, env)
+        test = self.guard(self.resolve(statement.test, env), env)
         if isinstance(test, bool):
             return self.block(statement.body if test else statement.orelse, env, guard, private)
         body_guard = guard_and(guard, test)

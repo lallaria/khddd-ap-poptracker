@@ -580,7 +580,7 @@
             },
             {
                 "name": "Circus Rampant Fancy",
-                "access_rules": ["$can_infinite_jump", "high_jump,$can_pole_jump"],
+                "access_rules": ["$can_infinite_jump", "high_jump,$can_pole_jump", "superglide"],
                 "sections": [
                     {
                         "name": "Prankster's Paradise Circus Rampant Fancy [Sora]"
