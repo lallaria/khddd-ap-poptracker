@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.3](https://github.com/lallaria/khddd-ap-poptracker/compare/v0.4.2...v0.4.3) (2026-12-05)
+
+
+### Bug Fixes
+
+* **gen:** emblem options messed up my auto rule generator & logic fixes ([da7da4f](https://github.com/lallaria/khddd-ap-poptracker/commit/da7da4f89885d6615dd0138f72b0197e76bb6d42))
+* moving things around so they match ([d478f93](https://github.com/lallaria/khddd-ap-poptracker/commit/d478f93390fbb47b1ef8f7d45b2a49e699e942eb))
+
 ## [0.4.2](https://github.com/lallaria/khddd-ap-poptracker/compare/v0.4.1...v0.4.2) (2026-11-28)
 
 
