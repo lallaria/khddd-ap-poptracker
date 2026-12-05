@@ -443,8 +443,8 @@
                 "map_locations": [
                     {
                         "map": "TWTNW (Castle That Never Was) [Riku]",
-                        "x": 326,
-                        "y": 2430
+                        "x": 316,
+                        "y": 2440
                     }
                 ]
             },
@@ -459,8 +459,8 @@
                 "map_locations": [
                     {
                         "map": "TWTNW (Castle That Never Was) [Riku]",
-                        "x": 299,
-                        "y": 2430
+                        "x": 325,
+                        "y": 2432
                     }
                 ]
             },

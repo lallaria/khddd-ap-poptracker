@@ -99,7 +99,7 @@
     },
     {
         "name": "TWTNW (Castle That Never Was) [Riku]",
-        "location_size": 36,
+        "location_size": 32,
         "location_border_thickness": 2,
         "location_shape": "rect",
         "img": "images/maps/Minimap_(Castle_That_Never_Was)_TWTNW_KH3DHD.png"
